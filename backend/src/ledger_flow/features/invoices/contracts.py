@@ -17,7 +17,7 @@ class CreateInvoiceRequest(BaseModel):
     invoice_number: str = Field(
         min_length=2, max_length=100, description="Unique identifier for the invoice"
     )
-    customer_id: str | None = None
+    customer_id: UUID | None = None
 
     issue_date: date
     due_date: date
