@@ -2,7 +2,7 @@
 - delete endpoint?
 
 ## Add frontend?
-- validation for editing and adding
+- editing of status? 
 - tests
 - refactor?
 - connect frontend with backend

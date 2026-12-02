@@ -7,7 +7,7 @@ from ledger_flow.features.invoices.create_invoice_handler import create_invoice
 from ledger_flow.features.invoices.models import Invoice
 
 
-@pytest.mark.parametrize("customer_id", ["CUS-123", None])
+@pytest.mark.parametrize("customer_id", ["c647efde-173e-4535-8995-ac00a2a85cff", None])
 def test_create_invoice_persists_request_and_returns_generated_id(
     db, invoice, customer_id
 ):
