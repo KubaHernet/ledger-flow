@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
@@ -33,6 +33,9 @@ from ledger_flow.features.invoices.invoices_import.import_invoices_handler impor
 )
 from ledger_flow.features.invoices.update_incoice_handler import (
     update_invoice as handle_update_invoice,
+)
+from ledger_flow.features.invoices.delete_invoice_handler import (
+    delete_invoice as handle_delete_invoice,
 )
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
@@ -105,3 +108,21 @@ async def update_invoice(
             status_code=status.HTTP_404_NOT_FOUND, detail="Invoice not found"
         )
     return invoice
+
+@router.delete("/{invoice_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_invoice(
+    invoice_id: str,
+    db: Annotated[
+        Session,
+        Depends(get_db)
+    ]
+):
+    deleted = handle_delete_invoice(invoice_id, db)
+    
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Invoice not found",
+        )
+    
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
