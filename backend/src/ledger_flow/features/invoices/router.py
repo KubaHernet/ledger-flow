@@ -16,6 +16,9 @@ from ledger_flow.features.invoices.contracts import (
 from ledger_flow.features.invoices.create_invoice_handler import (
     create_invoice as handle_create_invoice,
 )
+from ledger_flow.features.invoices.delete_invoice_handler import (
+    delete_invoice as handle_delete_invoice,
+)
 from ledger_flow.features.invoices.get_invoice_handler import (
     get_invoice as handle_get_invoice,
 )
@@ -33,9 +36,6 @@ from ledger_flow.features.invoices.invoices_import.import_invoices_handler impor
 )
 from ledger_flow.features.invoices.update_incoice_handler import (
     update_invoice as handle_update_invoice,
-)
-from ledger_flow.features.invoices.delete_invoice_handler import (
-    delete_invoice as handle_delete_invoice,
 )
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
@@ -109,20 +109,15 @@ async def update_invoice(
         )
     return invoice
 
+
 @router.delete("/{invoice_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_invoice(
-    invoice_id: str,
-    db: Annotated[
-        Session,
-        Depends(get_db)
-    ]
-):
+async def delete_invoice(invoice_id: str, db: Annotated[Session, Depends(get_db)]):
     deleted = handle_delete_invoice(invoice_id, db)
-    
+
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Invoice not found",
         )
-    
+
     return Response(status_code=status.HTTP_204_NO_CONTENT)
