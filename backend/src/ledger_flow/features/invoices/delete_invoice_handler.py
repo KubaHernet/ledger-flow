@@ -1,6 +1,9 @@
 from uuid import UUID
-from ledger_flow.features.invoices.models import Invoice
+
 from sqlalchemy.orm import Session
+
+from ledger_flow.features.invoices.models import Invoice
+
 
 def delete_invoice(invoice_id: UUID, db: Session) -> bool:
     invoice = db.get(Invoice, invoice_id)
